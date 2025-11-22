@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sudoku — Clean Minimal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+  <div class="app">
+    <!-- AUTH -->
+    <section id="auth" class="card center-card">
+      <h2>Sudoku — Sign in / Register</h2>
+      <div class="row">
+        <input id="email" type="email" placeholder="Email" />
+        <input id="password" type="password" placeholder="Password" />
+      </div>
+      <div class="row actions-auth">
+        <button id="registerBtn" class="btn">Register</button>
+        <button id="loginBtn" class="btn primary">Login</button>
+      </div>
+      <div id="authStatus" class="muted"></div>
+    </section>
+
+    <!-- MAIN (hidden until login) -->
+    <main id="mainGame" class="hidden">
+      <header class="topbar card">
+        <div class="brand">
+          <h1>Sudoku</h1>
+          <p class="muted small">Clean • Fast • Minimal</p>
+        </div>
+
+        <div class="controls">
+          <label class="control">
+            Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+              <option value="expert">Expert</option>
+              <option value="impossible">Impossible</option>
+            </select>
+          </label>
+
+          <label class="control">
+            Max mistakes
+            <input id="mistakeLimit" type="number" min="1" max="10" value="5" />
+          </label>
+
+          <label class="control">
+            Timer (min)
+            <input id="timerInput" type="number" min="0" max="120" value="5" />
+          </label>
+
+          <label class="small-toggle control">
+            <input id="pencilToggle" type="checkbox" />
+            Pencil
+          </label>
+
+          <label class="small-toggle control">
+            <input id="themeToggle" type="checkbox" />
+            Dark
+          </label>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="board-pane card">
+          <div id="sudoku-board" class="board" aria-label="Sudoku board"></div>
+
+          <div class="actions">
+            <button id="generateBtn" class="btn primary">Generate</button>
+            <button id="hintBtn" class="btn">Hint</button>
+            <button id="solveBtn" class="btn">Solve</button>
+            <button id="saveProgressBtn" class="btn">Save Progress</button>
+            <button id="eraseBtn" class="btn ghost">Erase</button>
+          </div>
+
+          <div id="numPad" class="numpad" aria-hidden="false"></div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="card stat">
+            <div class="stat-title">Status</div>
+            <div id="status" class="stat-value muted">No puzzle generated</div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-title">Mistakes</div>
+            <div id="mistakeCount" class="stat-value">0 / 5</div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-title">Timer</div>
+            <div id="timeLeft" class="stat-value">--:--</div>
+            <div class="timer-controls">
+              <button id="startTimer" class="btn small">Start</button>
+              <button id="pauseTimer" class="btn small">Pause</button>
+              <button id="resetTimer" class="btn small ghost">Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Tips</strong>
+            <ul class="muted small">
+              <li>Use Pencil mode for notes.</li>
+              <li>Number pad for mobile input.</li>
+              <li>Save progress to restore it later.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer muted small">Runs locally. To publish, use GitHub Pages (frontend only) or run server for accounts.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
